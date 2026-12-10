@@ -1,0 +1,151 @@
+﻿@* 
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+
+@{
+} *@
+
+
+
+@model FoodRescue.Models.FoodDonation
+
+@{
+    ViewData["Title"] = "Donate Food";
+}
+
+<section class="create-donation-page">
+    <div class="container">
+
+        <div class="form-heading text-center">
+            <span class="page-tag">MAKE A DIFFERENCE</span>
+            <h1>Donate Surplus Food</h1>
+            <p>Your extra food can bring happiness to someone.</p>
+        </div>
+
+        <div class="donation-form-card">
+
+            <div class="form-card-heading">
+                <div class="form-heading-icon">
+                    <i class="bi bi-basket2"></i>
+                </div>
+                <div>
+                    <h4>Food Donation Details</h4>
+                    <p>Enter the details of the food you want to donate.</p>
+                </div>
+            </div>
+
+            <form asp-action="Create" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <label asp-for="RestaurantName" class="form-label">
+                            Restaurant / Donor Name
+                        </label>
+                        <input asp-for="RestaurantName"
+                               class="form-control"
+                               placeholder="Enter restaurant or donor name" />
+                        <span asp-validation-for="RestaurantName"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="FoodName" class="form-label">
+                            Food Name
+                        </label>
+                        <input asp-for="FoodName"
+                               class="form-control"
+                               placeholder="Example: Vegetable Rice" />
+                        <span asp-validation-for="FoodName"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Quantity" class="form-label">
+                            Quantity
+                        </label>
+                        <input asp-for="Quantity"
+                               type="number"
+                               min="1"
+                               class="form-control"
+                               placeholder="Enter quantity" />
+                        <span asp-validation-for="Quantity"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Location" class="form-label">
+                            Food Location
+                        </label>
+                        <input asp-for="Location"
+                               class="form-control"
+                               placeholder="Enter pickup location" />
+                        <span asp-validation-for="Location"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="ConsumeBefore" class="form-label">
+                            Consume Before
+                        </label>
+                        <input asp-for="ConsumeBefore"
+                               type="datetime-local"
+                               class="form-control" />
+                        <span asp-validation-for="ConsumeBefore"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Donation Status</label>
+                        <input class="form-control"
+                               value="Available"
+                               readonly />
+                        <small class="text-muted">
+                            New donations are listed as Available.
+                        </small>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="Description" class="form-label">
+                            Food Description
+                        </label>
+                        <textarea asp-for="Description"
+                                  class="form-control"
+                                  rows="4"
+                                  placeholder="Describe the food, packaging, and other important details..."></textarea>
+                        <span asp-validation-for="Description"
+                              class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <div class="food-safety-note">
+                    <i class="bi bi-shield-check"></i>
+                    <div>
+                        <strong>Food Safety Reminder</strong>
+                        <p>Please provide accurate food details and ensure the food is safe for consumption.</p>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a asp-action="Index" class="btn btn-cancel">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="btn btn-donate">
+                        <i class="bi bi-check-circle me-2"></i>
+                        Submit Donation
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

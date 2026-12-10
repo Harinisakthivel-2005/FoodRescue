@@ -1,0 +1,60 @@
+﻿@* 
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+
+@{
+} *@
+
+
+
+@model FoodRescue.Models.FoodDonation
+
+@{
+    ViewData["Title"] = "Delete Donation";
+}
+
+<section class="create-donation-page">
+    <div class="container">
+
+        <div class="form-heading text-center">
+            <span class="page-tag">REMOVE LISTING</span>
+            <h1>Delete Donation</h1>
+            <p>Please confirm before deleting this food donation.</p>
+        </div>
+
+        <div class="donation-form-card delete-card">
+
+            <div class="delete-icon">
+                <i class="bi bi-trash3"></i>
+            </div>
+
+            <h4 class="text-center">Are you sure?</h4>
+
+            <p class="text-center text-muted">
+                This action will permanently remove this donation.
+            </p>
+
+            <div class="delete-details">
+                <p><strong>Food:</strong> @Model.FoodName</p>
+                <p><strong>Restaurant:</strong> @Model.RestaurantName</p>
+                <p><strong>Quantity:</strong> @Model.Quantity</p>
+                <p><strong>Location:</strong> @Model.Location</p>
+            </div>
+
+            <form asp-action="Delete" method="post">
+                <input type="hidden" asp-for="Id" />
+
+                <div class="form-actions">
+                    <a asp-action="Index" class="btn btn-cancel">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash me-2"></i>
+                        Confirm Delete
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</section>

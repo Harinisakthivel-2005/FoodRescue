@@ -1,0 +1,370 @@
+﻿
+@model IEnumerable<FoodRescue.Models.FoodDonation>
+
+@{
+    ViewData["Title"] = "Manage Food Donations";
+
+    bool isAdmin = User.IsInRole("Admin");
+}
+
+<section class="donation-page">
+    <div class="container">
+
+        <!-- PAGE HEADING -->
+
+        <div class="donation-heading">
+            <div>
+
+                <span class="page-tag">
+                    @(isAdmin ? "ADMIN PANEL" : "FOOD RESCUE COMMUNITY")
+                </span>
+
+                <h1>
+                    @(isAdmin ? "Manage All Donations" : "My Food Donations")
+                </h1>
+
+                <p>
+                    @(isAdmin
+                        ? "Search, manage and monitor all food donations."
+                        : "View and manage your food donations.")
+                </p>
+
+            </div>
+
+            @if (!isAdmin)
+            {
+                <a asp-controller="FoodDonation"
+                   asp-action="Create"
+                   class="btn btn-donate">
+
+                    <i class="bi bi-plus-circle me-2"></i>
+                    Donate Food
+
+                </a>
+            }
+            else
+            {
+                <a asp-controller="Admin"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary">
+
+                    <i class="bi bi-arrow-left me-2"></i>
+                    Dashboard
+
+                </a>
+            }
+
+        </div>
+
+        <!-- SUCCESS MESSAGE -->
+
+        @if (TempData["Message"] != null)
+        {
+            <div class="alert alert-info alert-dismissible fade show mt-3">
+
+                <i class="bi bi-info-circle me-2"></i>
+                @TempData["Message"]
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+
+            </div>
+        }
+
+        <!-- DONATION SUMMARY -->
+
+        <div class="donation-summary">
+
+            <div>
+                <i class="bi bi-basket2"></i>
+                <span>
+                    @(isAdmin ? "All Food Donations" : "My Food Donations")
+                </span>
+            </div>
+
+            <h3>@Model.Count()</h3>
+
+            <p>Matching food listings</p>
+
+            <div class="mt-3 d-flex justify-content-center gap-4 flex-wrap">
+
+                <span>
+                    <i class="bi bi-check-circle-fill text-success"></i>
+                    Available:
+                    <strong>
+                        @Model.Count(d => d.Status == "Available")
+                    </strong>
+                </span>
+
+                <span>
+                    <i class="bi bi-x-circle-fill text-danger"></i>
+                    Unavailable:
+                    <strong>
+                        @Model.Count(d => d.Status == "Unavailable")
+                    </strong>
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- SEARCH AND FILTER -->
+
+        <div class="card border-0 shadow-sm p-4 mt-4">
+
+            <h5 class="fw-bold mb-3">
+                <i class="bi bi-funnel me-2 text-success"></i>
+                Search and Filter Donations
+            </h5>
+
+            <form asp-controller="FoodDonation"
+                  asp-action="Index"
+                  method="get"
+                  class="row g-3">
+
+                <div class="col-md-6">
+
+                    <input type="text"
+                           name="searchString"
+                           value="@ViewBag.SearchString"
+                           class="form-control"
+                           placeholder="Search food or restaurant name..." />
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <select name="status" class="form-select">
+
+                        <option value="">All Availability</option>
+
+                        <option value="Available"
+                                selected="@(ViewBag.Status == "Available")">
+                            Available
+                        </option>
+
+                        <option value="Unavailable"
+                                selected="@(ViewBag.Status == "Unavailable")">
+                            Unavailable
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-3 d-flex gap-2">
+
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-search me-1"></i>
+                        Search
+                    </button>
+
+                    <a asp-controller="FoodDonation"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Reset
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- FOOD DONATION CARDS -->
+
+        <div class="row g-4 mt-2">
+
+            @if (Model.Any())
+            {
+                @foreach (var item in Model)
+                {
+                    <div class="col-lg-4 col-md-6">
+
+                        <div class="food-card">
+
+                            <!-- CARD HEADER -->
+
+                            <div class="food-card-top">
+
+                                <div class="food-icon">
+                                    <i class="bi bi-egg-fried"></i>
+                                </div>
+
+                                @if (item.Status == "Available")
+                                {
+                                    <span class="badge bg-success">
+                                        Available
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">
+                                        Unavailable
+                                    </span>
+                                }
+
+                            </div>
+
+                            <!-- FOOD INFORMATION -->
+
+                            <h4>@item.FoodName</h4>
+
+                            <p class="restaurant-name">
+                                <i class="bi bi-shop me-2"></i>
+                                @item.RestaurantName
+                            </p>
+
+                            <!-- FOOD DETAILS -->
+
+                            <div class="food-details">
+
+                                <div>
+                                    <i class="bi bi-box-seam"></i>
+                                    <span>Quantity</span>
+                                    <strong>@item.Quantity</strong>
+                                </div>
+
+                                <div>
+                                    <i class="bi bi-geo-alt"></i>
+                                    <span>Location</span>
+                                    <strong>@item.Location</strong>
+                                </div>
+
+                                <div>
+                                    <i class="bi bi-clock"></i>
+                                    <span>Consume Before</span>
+                                    <strong>
+                                        @item.ConsumeBefore.ToString("dd MMM yyyy")
+                                    </strong>
+                                </div>
+
+                            </div>
+
+                            <!-- FOOD DESCRIPTION -->
+
+                            @if (!string.IsNullOrWhiteSpace(item.Description))
+                            {
+                                <p class="food-description">
+                                    @item.Description
+                                </p>
+                            }
+
+                            <!-- ADMIN AND USER ACTIONS -->
+
+                            @if (isAdmin || item.UserId == User.FindFirst(
+                                System.Security.Claims.ClaimTypes.NameIdentifier)?.Value)
+                            {
+                                <!-- AVAILABILITY BUTTON -->
+
+                                <form asp-controller="FoodDonation"
+                                      asp-action="ChangeStatus"
+                                      asp-route-id="@item.Id"
+                                      method="post"
+                                      class="mb-2">
+
+                                    @Html.AntiForgeryToken()
+
+                                    @if (item.Status == "Available")
+                                    {
+                                        <button type="submit"
+                                                class="btn btn-outline-danger w-100"
+                                                onclick="return confirm('Mark this donation as unavailable?');">
+
+                                            <i class="bi bi-eye-slash me-1"></i>
+                                            Mark as Unavailable
+
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <button type="submit"
+                                                class="btn btn-outline-success w-100"
+                                                onclick="return confirm('Mark this donation as available?');">
+
+                                            <i class="bi bi-eye me-1"></i>
+                                            Mark as Available
+
+                                        </button>
+                                    }
+
+                                </form>
+
+                                <!-- EDIT AND DELETE -->
+
+                                <div class="food-card-actions">
+
+                                    <a asp-controller="FoodDonation"
+                                       asp-action="Edit"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-edit">
+
+                                        <i class="bi bi-pencil-square me-1"></i>
+                                        Edit
+
+                                    </a>
+
+                                    <a asp-controller="FoodDonation"
+                                       asp-action="Delete"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-delete">
+
+                                        <i class="bi bi-trash me-1"></i>
+                                        Delete
+
+                                    </a>
+
+                                </div>
+                            }
+
+                        </div>
+
+                    </div>
+                }
+            }
+            else
+            {
+                <!-- EMPTY STATE -->
+
+                <div class="col-12">
+
+                    <div class="empty-state">
+
+                        <i class="bi bi-basket"></i>
+
+                        <h3>No Food Donations Found</h3>
+
+                        <p>
+                            No matching food donations were found.
+                            Try changing your search or filter.
+                        </p>
+
+                        <a asp-controller="FoodDonation"
+                           asp-action="Index"
+                           class="btn btn-outline-success me-2">
+                            Reset Filters
+                        </a>
+
+                        @if (!isAdmin)
+                        {
+                            <a asp-controller="FoodDonation"
+                               asp-action="Create"
+                               class="btn btn-donate">
+
+                                <i class="bi bi-plus-circle me-2"></i>
+                                Donate Food
+
+                            </a>
+                        }
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+</section>

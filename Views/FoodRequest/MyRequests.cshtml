@@ -1,0 +1,169 @@
+﻿
+@model IEnumerable<FoodRescue.Models.FoodRequest>
+
+@{
+    ViewData["Title"] = "My Requests";
+}
+
+<section class="container py-5">
+
+    <div class="mb-4">
+        <span class="badge bg-success mb-2">NGO PANEL</span>
+        <h1 class="fw-bold">My Food Requests</h1>
+        <p class="text-muted">
+            Track your submitted food requests and their approval status.
+        </p>
+    </div>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-info alert-dismissible fade show">
+            @TempData["Message"]
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (Model.Any())
+    {
+        <div class="row g-4">
+
+            @foreach (var request in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card shadow-sm border-0 h-100">
+
+                        <div class="card-body p-4">
+
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="text-muted small">
+                                    Request #@request.Id
+                                </span>
+
+                                @if (request.Status == "Pending")
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        Pending
+                                    </span>
+                                }
+                                else if (request.Status == "Approved")
+                                {
+                                    <span class="badge bg-success">
+                                        Approved
+                                    </span>
+                                }
+                                else if (request.Status == "Rejected")
+                                {
+                                    <span class="badge bg-danger">
+                                        Rejected
+                                    </span>
+                                }
+                                else if (request.Status == "Cancelled")
+                                {
+                                    <span class="badge bg-secondary">
+                                        Cancelled
+                                    </span>
+                                }
+                            </div>
+
+                            <h5 class="fw-bold">
+                                @(request.FoodDonation?.FoodName ?? "Food unavailable")
+                            </h5>
+
+                            <p class="text-muted mb-3">
+                                @(request.FoodDonation?.RestaurantName ?? "Restaurant unavailable")
+                            </p>
+
+                            <hr />
+
+                            <p>
+                                <strong>NGO Name:</strong>
+                                @request.NGOName
+                            </p>
+
+                            <p>
+                                <strong>Contact Person:</strong>
+                                @request.ContactPerson
+                            </p>
+
+                            <p>
+                                <strong>Phone:</strong>
+                                @request.PhoneNumber
+                            </p>
+
+                            <p>
+                                <strong>Requested Quantity:</strong>
+                                @request.RequestedQuantity
+                            </p>
+
+                            <p>
+                                <strong>Request Date:</strong>
+                                @request.RequestDate.ToString("dd MMM yyyy")
+                            </p>
+
+                            <p>
+                                <strong>Message:</strong>
+                                @(string.IsNullOrWhiteSpace(request.Message)
+                                    ? "No message"
+                                    : request.Message)
+                            </p>
+
+                            <div class="d-flex gap-2 mt-4">
+
+                                <a asp-controller="FoodRequest"
+                                   asp-action="Details"
+                                   asp-route-id="@request.Id"
+                                   class="btn btn-outline-success btn-sm">
+                                    View Details
+                                </a>
+
+                                @if (request.Status == "Pending")
+                                {
+                                    <form asp-controller="FoodRequest"
+                                          asp-action="Cancel"
+                                          asp-route-id="@request.Id"
+                                          method="post"
+                                          onsubmit="return confirm('Are you sure you want to cancel this request?');">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="submit"
+                                                class="btn btn-outline-danger btn-sm">
+                                            Cancel Request
+                                        </button>
+
+                                    </form>
+                                }
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+
+            <h4 class="fw-bold">No Requests Found</h4>
+
+            <p class="text-muted">
+                You have not submitted any food requests yet.
+            </p>
+
+            <a asp-controller="FoodRequest"
+               asp-action="Index"
+               class="btn btn-success">
+                Browse Available Food
+            </a>
+
+        </div>
+    }
+
+</section>

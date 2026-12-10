@@ -1,0 +1,342 @@
+﻿@inject Microsoft.AspNetCore.Identity.UserManager<FoodRescue.Models.ApplicationUser> UserManager
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - FoodRescue</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/FoodRescue.styles.css" asp-append-version="true" />
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+            <div class="container">
+
+                <a class="navbar-brand fw-bold"
+                   asp-controller="Home"
+                   asp-action="Index">
+
+                    <span class="brand-icon">
+                        <i class="bi bi-recycle"></i>
+                    </span>
+
+                    Food<span class="brand-highlight">Rescue</span>
+                </a>
+
+                <button class="navbar-toggler" type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar">
+
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+
+                    <ul class="navbar-nav mx-auto gap-lg-3">
+
+                        <!-- Common Home Link -->
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index">
+                                Home
+                            </a>
+                        </li>
+
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            <!-- Admin Navigation -->
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       asp-controller="Admin"
+                                       asp-action="Index">
+                                        Admin Dashboard
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       asp-controller="Admin"
+                                       asp-action="Requests">
+                                        Manage Requests
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       asp-controller="FoodDonation"
+                                       asp-action="Index">
+                                        Manage Donations
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       asp-controller="Admin"
+                                       asp-action="Users">
+                                        Manage Users
+                                    </a>
+                                </li>
+                            }
+
+                            <!-- User Navigation -->
+                            @if (User.IsInRole("User"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       asp-controller="UserDashboard"
+                                       asp-action="Index">
+                                        My Dashboard
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       asp-controller="FoodRequest"
+                                       asp-action="Index">
+                                        Browse Food
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       asp-controller="FoodDonation"
+                                       asp-action="Index">
+                                        My Donations
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       asp-controller="FoodRequest"
+                                       asp-action="MyRequests">
+                                        My Requests
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       asp-controller="Account"
+                                       asp-action="Profile">
+                                        My Profile
+                                    </a>
+                                </li>
+                            }
+                        }
+                        else
+                        {
+                            <!-- Visitor Navigation -->
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Home"
+                                   asp-action="Index"
+                                   asp-fragment="about">
+                                    About
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Home"
+                                   asp-action="Index"
+                                   asp-fragment="features">
+                                    Features
+                                </a>
+                            </li>
+                        }
+
+                    </ul>
+
+                    <!-- Right Side Navigation -->
+                    <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            var currentUser = await UserManager.GetUserAsync(User);
+
+                            <!-- Display Registered Full Name -->
+                            @if (currentUser != null)
+                            {
+                                <span class="navbar-text me-2 fw-semibold">
+                                    <i class="bi bi-person-circle me-1"></i>
+                                    Hello, @currentUser.FullName
+                                </span>
+                            }
+
+                            <!-- Logout Button -->
+                            <form asp-controller="Account"
+                                  asp-action="Logout"
+                                  method="post">
+
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit" class="btn btn-outline-danger">
+                                    <i class="bi bi-box-arrow-right me-1"></i>
+                                    Logout
+                                </button>
+
+                            </form>
+                        }
+                        else
+                        {
+                            <a asp-controller="Account"
+                               asp-action="Login"
+                               class="btn btn-outline-success">
+                                Login
+                            </a>
+
+                            <a asp-controller="Account"
+                               asp-action="Register"
+                               class="btn btn-donate">
+                                Register
+                            </a>
+                        }
+
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-section">
+
+        <div class="container py-5">
+
+            <div class="row g-4">
+
+                <div class="col-lg-4">
+
+                    <h4 class="footer-brand">
+                        <i class="bi bi-recycle"></i>
+                        FoodRescue
+                    </h4>
+
+                    <p class="footer-description">
+                        Connecting surplus food with people in need.
+                        Together, let's reduce food waste and build
+                        a hunger-free community.
+                    </p>
+
+                </div>
+
+                <div class="col-lg-2 col-md-4">
+
+                    <h6>Quick Links</h6>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+
+                        <li>
+                            <a asp-controller="Home" asp-action="Index" asp-fragment="about">About</a>
+                        </li>
+
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li>
+                                    <a asp-controller="Admin" asp-action="Index">Admin Dashboard</a>
+                                </li>
+
+                                <li>
+                                    <a asp-controller="Admin" asp-action="Users">Manage Users</a>
+                                </li>
+                            }
+
+                            @if (User.IsInRole("User"))
+                            {
+                                <li>
+                                    <a asp-controller="UserDashboard" asp-action="Index">My Dashboard</a>
+                                </li>
+
+                                <li>
+                                    <a asp-controller="Account" asp-action="Profile">My Profile</a>
+                                </li>
+                            }
+                        }
+                        else
+                        {
+                            <li>
+                                <a asp-controller="Account" asp-action="Login">Login</a>
+                            </li>
+
+                            <li>
+                                <a asp-controller="Account" asp-action="Register">Register</a>
+                            </li>
+                        }
+
+                    </ul>
+
+                </div>
+
+                <div class="col-lg-3 col-md-4">
+
+                    <h6>Our Mission</h6>
+
+                    <ul class="footer-links">
+                        <li>Reduce Food Waste</li>
+                        <li>Support Communities</li>
+                        <li>Promote Sustainability</li>
+                    </ul>
+
+                </div>
+
+                <div class="col-lg-3 col-md-4">
+
+                    <h6>Contact</h6>
+
+                    <p class="footer-description">
+                        <i class="bi bi-envelope me-2"></i>
+                        support@foodrescue.com
+                    </p>
+
+                    <p class="footer-description">
+                        <i class="bi bi-geo-alt me-2"></i>
+                        Salem, Tamil Nadu
+                    </p>
+
+                </div>
+
+            </div>
+
+            <hr class="footer-divider" />
+
+            <div class="text-center footer-bottom">
+                &copy; @DateTime.Now.Year FoodRescue. All rights reserved.
+                Made with <i class="bi bi-heart-fill text-danger"></i>
+                for a better tomorrow.
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

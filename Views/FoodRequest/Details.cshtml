@@ -1,0 +1,177 @@
+﻿
+@model FoodRescue.Models.FoodRequest
+
+@{
+    ViewData["Title"] = "Request Details";
+}
+
+<section class="container py-5">
+
+    <div class="mb-4">
+        <span class="badge bg-success mb-2">NGO PANEL</span>
+        <h1 class="fw-bold">Request Details</h1>
+        <p class="text-muted">
+            View the complete information about your food request.
+        </p>
+    </div>
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body p-4 p-md-5">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 class="fw-bold mb-0">
+                    Request #@Model.Id
+                </h4>
+
+                @if (Model.Status == "Pending")
+                {
+                    <span class="badge bg-warning text-dark fs-6">
+                        Pending
+                    </span>
+                }
+                else if (Model.Status == "Approved")
+                {
+                    <span class="badge bg-success fs-6">
+                        Approved
+                    </span>
+                }
+                else if (Model.Status == "Rejected")
+                {
+                    <span class="badge bg-danger fs-6">
+                        Rejected
+                    </span>
+                }
+                else if (Model.Status == "Cancelled")
+                {
+                    <span class="badge bg-secondary fs-6">
+                        Cancelled
+                    </span>
+                }
+            </div>
+
+            <hr />
+
+            <h5 class="fw-bold text-success mb-3">
+                Food Information
+            </h5>
+
+            <div class="row mb-4">
+
+                <div class="col-md-6 mb-3">
+                    <strong>Food Name</strong>
+                    <p class="text-muted">
+                        @(Model.FoodDonation?.FoodName ?? "Food unavailable")
+                    </p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Restaurant Name</strong>
+                    <p class="text-muted">
+                        @(Model.FoodDonation?.RestaurantName ?? "Restaurant unavailable")
+                    </p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Available Location</strong>
+                    <p class="text-muted">
+                        @(Model.FoodDonation?.Location ?? "Not available")
+                    </p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Available Quantity</strong>
+                    <p class="text-muted">
+                        @(Model.FoodDonation?.Quantity ?? 0)
+                    </p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Consume Before</strong>
+                    <p class="text-muted">
+                        @(Model.FoodDonation?.ConsumeBefore.ToString("dd MMM yyyy") ?? "Not available")
+                    </p>
+                </div>
+
+            </div>
+
+            <hr />
+
+            <h5 class="fw-bold text-success mb-3">
+                NGO Information
+            </h5>
+
+            <div class="row mb-4">
+
+                <div class="col-md-6 mb-3">
+                    <strong>NGO Name</strong>
+                    <p class="text-muted">@Model.NGOName</p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Contact Person</strong>
+                    <p class="text-muted">@Model.ContactPerson</p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Phone Number</strong>
+                    <p class="text-muted">@Model.PhoneNumber</p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Requested Quantity</strong>
+                    <p class="text-muted">@Model.RequestedQuantity</p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Request Date</strong>
+                    <p class="text-muted">
+                        @Model.RequestDate.ToString("dd MMM yyyy, hh:mm tt")
+                    </p>
+                </div>
+
+                <div class="col-md-12 mb-3">
+                    <strong>Message</strong>
+                    <p class="text-muted">
+                        @(string.IsNullOrWhiteSpace(Model.Message)
+                            ? "No message provided"
+                            : Model.Message)
+                    </p>
+                </div>
+
+            </div>
+
+            <hr />
+
+            <div class="d-flex flex-wrap gap-2 mt-4">
+
+                <a asp-controller="FoodRequest"
+                   asp-action="MyRequests"
+                   class="btn btn-outline-secondary">
+                    Back to My Requests
+                </a>
+
+                @if (Model.Status == "Pending")
+                {
+                    <form asp-controller="FoodRequest"
+                          asp-action="Cancel"
+                          asp-route-id="@Model.Id"
+                          method="post"
+                          onsubmit="return confirm('Are you sure you want to cancel this request?');">
+
+                        @Html.AntiForgeryToken()
+
+                        <button type="submit"
+                                class="btn btn-danger">
+                            Cancel Request
+                        </button>
+
+                    </form>
+                }
+
+            </div>
+
+        </div>
+    </div>
+
+</section>

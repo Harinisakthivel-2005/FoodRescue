@@ -1,0 +1,251 @@
+﻿@model IEnumerable<FoodRescue.Models.FoodDonation>
+
+@{
+    ViewData["Title"] = "Donation Statistics";
+
+    var donorDetails = ViewBag.DonorDetails;
+    var selectedStatus = ViewBag.Status as string ?? "";
+}
+
+<div class="container py-5">
+
+    <!-- PAGE HEADER -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <span class="badge bg-success mb-2">ADMIN PANEL</span>
+            <h2 class="fw-bold">Donation Statistics</h2>
+            <p class="text-muted">
+                Monitor all food donations and donor information.
+            </p>
+        </div>
+
+        <a asp-controller="Admin"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+            Back to Dashboard
+        </a>
+    </div>
+
+    <!-- DONATION STATISTICS -->
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 p-4">
+                <p class="text-muted mb-1">Total Donations</p>
+                <h2 class="fw-bold">
+                    @ViewBag.TotalDonations
+                </h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 p-4">
+                <p class="text-muted mb-1">Available Donations</p>
+                <h2 class="fw-bold text-success">
+                    @ViewBag.AvailableDonations
+                </h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 p-4">
+                <p class="text-muted mb-1">Unavailable Donations</p>
+                <h2 class="fw-bold text-danger">
+                    @ViewBag.UnavailableDonations
+                </h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- DONATION DETAILS -->
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-3">
+                All Food Donations
+            </h4>
+
+            <!-- SEARCH AND FILTER -->
+
+            <form asp-controller="FoodDonation"
+                  asp-action="AdminDonations"
+                  method="get"
+                  class="row g-3 mb-4">
+
+                <div class="col-md-5">
+                    <input type="text"
+                           name="searchString"
+                           value="@ViewBag.SearchString"
+                           class="form-control"
+                           placeholder="Search food or restaurant name" />
+                </div>
+
+                <div class="col-md-3">
+                    <select name="status" class="form-select">
+
+                        <option value=""
+                                selected="@(selectedStatus == "")">
+                            All Status
+                        </option>
+
+                        <option value="Available"
+                                selected="@(selectedStatus == "Available")">
+                            Available
+                        </option>
+
+                        <option value="Unavailable"
+                                selected="@(selectedStatus == "Unavailable")">
+                            Unavailable
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <button type="submit"
+                            class="btn btn-primary w-100">
+                        <i class="bi bi-search"></i> Search
+                    </button>
+                </div>
+
+                <div class="col-md-2">
+                    <a asp-controller="FoodDonation"
+                       asp-action="AdminDonations"
+                       class="btn btn-secondary w-100">
+                        Clear
+                    </a>
+                </div>
+
+            </form>
+
+            <!-- DONATION TABLE -->
+
+            <div class="table-responsive">
+
+                <table class="table table-hover table-bordered align-middle">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Food Name</th>
+                            <th>Restaurant</th>
+                            <th>Quantity</th>
+                            <th>Location</th>
+                            <th>Consume Before</th>
+                            <th>Donor Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.Id</td>
+
+                                <td>
+                                    <strong>@item.FoodName</strong>
+                                </td>
+
+                                <td>@item.RestaurantName</td>
+
+                                <td>@item.Quantity</td>
+
+                                <td>@item.Location</td>
+
+                                <td>
+                                    @item.ConsumeBefore.ToString("dd-MM-yyyy")
+                                </td>
+
+                                <td>
+                                    @if (item.UserId != null &&
+                                         donorDetails.ContainsKey(item.UserId))
+                                    {
+                                        @donorDetails[item.UserId].FullName
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">Unknown</span>
+                                    }
+                                </td>
+
+                                <td>
+                                    @if (item.UserId != null &&
+                                         donorDetails.ContainsKey(item.UserId))
+                                    {
+                                        @donorDetails[item.UserId].Email
+                                    }
+                                    else
+                                    {
+                                        <span>-</span>
+                                    }
+                                </td>
+
+                                <td>
+                                    @if (item.UserId != null &&
+                                         donorDetails.ContainsKey(item.UserId))
+                                    {
+                                        @donorDetails[item.UserId].PhoneNumber
+                                    }
+                                    else
+                                    {
+                                        <span>-</span>
+                                    }
+                                </td>
+
+                                <td>
+                                    @if (item.Status == "Available")
+                                    {
+                                        <span class="badge bg-success">
+                                            Available
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">
+                                            @item.Status
+                                        </span>
+                                    }
+                                </td>
+
+                                <!-- VIEW DETAILS BUTTON -->
+
+                                <td>
+                                    <a asp-controller="FoodDonation"
+                                       asp-action="Details"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-primary btn-sm">
+                                        <i class="bi bi-eye"></i>
+                                        View Details
+                                    </a>
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+                @if (!Model.Any())
+                {
+                    <div class="text-center text-muted py-4">
+                        No matching food donations found.
+                    </div>
+                }
+
+            </div>
+
+        </div>
+    </div>
+
+</div>

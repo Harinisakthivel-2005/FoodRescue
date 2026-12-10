@@ -1,0 +1,124 @@
+﻿
+@model FoodRescue.Models.FoodRequest
+
+@{
+    ViewData["Title"] = "Edit NGO Request";
+    var donation = ViewBag.Donation as FoodRescue.Models.FoodDonation;
+}
+
+<section class="container py-5">
+
+    <div class="mb-4">
+        <span class="badge bg-success mb-2">ADMIN PANEL</span>
+        <h1 class="fw-bold">Edit NGO Request</h1>
+        <p class="text-muted">
+            Update the NGO request details before making a decision.
+        </p>
+    </div>
+
+    <div class="card border-0 shadow-sm p-4">
+
+        @if (donation != null)
+        {
+            <div class="alert alert-success">
+                <strong>Food:</strong> @donation.FoodName
+                <br />
+                <strong>Restaurant:</strong> @donation.RestaurantName
+                <br />
+                <strong>Available Quantity:</strong> @donation.Quantity
+            </div>
+        }
+
+        <form asp-controller="Admin"
+              asp-action="Edit"
+              asp-route-id="@Model.Id"
+              method="post">
+
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="FoodDonationId" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="NGOName" class="form-label">
+                    NGO Name
+                </label>
+
+                <input asp-for="NGOName" class="form-control" />
+
+                <span asp-validation-for="NGOName"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ContactPerson" class="form-label">
+                    Contact Person
+                </label>
+
+                <input asp-for="ContactPerson" class="form-control" />
+
+                <span asp-validation-for="ContactPerson"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="PhoneNumber" class="form-label">
+                    Phone Number
+                </label>
+
+                <input asp-for="PhoneNumber" class="form-control" />
+
+                <span asp-validation-for="PhoneNumber"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="RequestedQuantity" class="form-label">
+                    Requested Quantity
+                </label>
+
+                <input asp-for="RequestedQuantity"
+                       type="number"
+                       min="1"
+                       max="@(donation?.Quantity ?? 1)"
+                       class="form-control" />
+
+                <span asp-validation-for="RequestedQuantity"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Message" class="form-label">
+                    Additional Message
+                </label>
+
+                <textarea asp-for="Message"
+                          class="form-control"
+                          rows="4"></textarea>
+            </div>
+
+            <div class="d-flex gap-2">
+
+                <a asp-controller="Admin"
+                   asp-action="Requests"
+                   class="btn btn-outline-secondary">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-save me-2"></i>
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,37 @@
+﻿@model FoodRescue.Models.FoodDonation
+
+@{
+    ViewData["Title"] = "Donation Details";
+}
+
+<div class="container py-5">
+    <h2 class="mb-4">Food Donation Details</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h4>@Model.FoodName</h4>
+            <hr />
+
+            <p><strong>Donation ID:</strong> @Model.Id</p>
+            <p><strong>Restaurant:</strong> @Model.RestaurantName</p>
+            <p><strong>Quantity:</strong> @Model.Quantity</p>
+            <p><strong>Location:</strong> @Model.Location</p>
+            <p><strong>Description:</strong> @Model.Description</p>
+            <p><strong>Consume Before:</strong> @Model.ConsumeBefore.ToString("dd-MM-yyyy HH:mm")</p>
+            <p><strong>Status:</strong> @Model.Status</p>
+
+            <hr />
+
+            <h5>Donor Information</h5>
+            <p><strong>Name:</strong> @ViewBag.DonorName</p>
+            <p><strong>Email:</strong> @ViewBag.DonorEmail</p>
+            <p><strong>Phone:</strong> @ViewBag.DonorPhone</p>
+
+            <a asp-controller="FoodDonation"
+               asp-action="AdminDonations"
+               class="btn btn-secondary mt-3">
+                Back to Donations
+            </a>
+        </div>
+    </div>
+</div>

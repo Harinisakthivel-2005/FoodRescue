@@ -1,0 +1,188 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<style>
+    .hero-section {
+        background: linear-gradient(120deg, #eaf7ef, #f8fff9);
+        padding: 85px 0;
+    }
+
+    .hero-title {
+        font-size: 48px;
+        font-weight: 800;
+        color: #145c38;
+    }
+
+    .hero-text {
+        font-size: 18px;
+        color: #596b60;
+        line-height: 1.8;
+    }
+
+    .hero-image {
+        width: 100%;
+        height: 350px;
+        object-fit: cover;
+        border-radius: 20px;
+    }
+
+    .feature-card {
+        border: none;
+        border-radius: 16px;
+        padding: 30px;
+        height: 100%;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        transition: 0.3s;
+    }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+        }
+
+    .feature-icon {
+        font-size: 40px;
+        color: #198754;
+    }
+
+    .section-title {
+        color: #145c38;
+        font-weight: 800;
+    }
+</style>
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+                <span class="badge bg-success-subtle text-success px-3 py-2 mb-3">
+                    REDUCE FOOD WASTE • SHARE HAPPINESS
+                </span>
+
+                <h1 class="hero-title">
+                    Save Food,<br />
+                    Share Hope.
+                </h1>
+
+                <p class="hero-text mt-3">
+                    FoodRescue connects restaurants, donors and NGOs
+                    to reduce food waste and help people in need.
+                    Every meal shared makes a difference.
+                </p>
+
+                <div class="mt-4 d-flex flex-wrap gap-3">
+                    <a asp-controller="Account"
+                       asp-action="Register"
+                       class="btn btn-success btn-lg px-4">
+                        Donate Food
+                    </a>
+
+                    <a asp-controller="Account"
+                       asp-action="Login"
+                       class="btn btn-outline-success btn-lg px-4">
+                        Get Started
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1000"
+                     class="hero-image"
+                     alt="Fresh food ready to be shared" />
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="py-5" id="about">
+    <div class="container text-center py-4">
+
+        <h2 class="section-title mb-3">
+            About FoodRescue
+        </h2>
+
+        <p class="text-muted mx-auto" style="max-width:750px;">
+            FoodRescue is a platform designed to connect food donors
+            with NGOs and people who need food. Our mission is to
+            reduce food wastage and create a better community
+            through responsible food sharing.
+        </p>
+
+    </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="py-5 bg-light" id="features">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2 class="section-title">What Can You Do?</h2>
+
+            <p class="text-muted">
+                Join us and become part of the food rescue community.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="feature-card bg-white text-center">
+                    <i class="bi bi-basket2 feature-icon"></i>
+
+                    <h4 class="fw-bold mt-3">Donate Food</h4>
+
+                    <p class="text-muted">
+                        Restaurants and donors can share surplus
+                        food with people in need.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card bg-white text-center">
+                    <i class="bi bi-heart feature-icon"></i>
+
+                    <h4 class="fw-bold mt-3">Request Food</h4>
+
+                    <p class="text-muted">
+                        NGOs can discover available donations
+                        and submit food requests.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card bg-white text-center">
+                    <i class="bi bi-recycle feature-icon"></i>
+
+                    <h4 class="fw-bold mt-3">Reduce Food Waste</h4>
+
+                    <p class="text-muted">
+                        Help reduce food wastage and build
+                        a sustainable community.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-dark text-white py-4">
+    <div class="container text-center">
+        <h5 class="fw-bold">FoodRescue</h5>
+
+        <p class="text-white-50 mb-2">
+            Together, let's save food and share happiness.
+        </p>
+
+        <small class="text-white-50">
+            © @DateTime.Now.Year FoodRescue. All Rights Reserved.
+        </small>
+    </div>
+</footer>

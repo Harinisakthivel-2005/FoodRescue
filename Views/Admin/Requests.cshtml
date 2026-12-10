@@ -1,0 +1,304 @@
+﻿
+@model IEnumerable<FoodRescue.Models.FoodRequest>
+
+@{
+    ViewData["Title"] = "Manage NGO Requests";
+}
+
+<section class="container py-5">
+
+    <div class="mb-4">
+        <span class="badge bg-success mb-2">ADMIN PANEL</span>
+        <h1 class="fw-bold">Manage NGO Requests</h1>
+        <p class="text-muted">
+            Review, search, edit, approve or reject food requests submitted by NGOs.
+        </p>
+    </div>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-info alert-dismissible fade show">
+            @TempData["Message"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+        </div>
+    }
+
+    <!-- Summary Cards -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-3">
+                <p class="text-muted mb-1">Total Requests</p>
+                <h2 class="fw-bold text-success">
+                    @Model.Count()
+                </h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-3">
+                <p class="text-muted mb-1">Pending Requests</p>
+                <h2 class="fw-bold text-warning">
+                    @Model.Count(r => r.Status == "Pending")
+                </h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-3">
+                <p class="text-muted mb-1">Approved Requests</p>
+                <h2 class="fw-bold text-success">
+                    @Model.Count(r => r.Status == "Approved")
+                </h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Requests Table -->
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0">All NGO Requests</h5>
+        </div>
+
+        <div class="card-body">
+
+            <!-- Search and Filter -->
+
+            <form asp-controller="Admin"
+                  asp-action="Requests"
+                  method="get"
+                  class="row g-3 mb-4">
+
+                <div class="col-md-6">
+                    <input type="text"
+                           name="searchString"
+                           value="@ViewBag.SearchString"
+                           class="form-control"
+                           placeholder="Search NGO name or food name..." />
+                </div>
+
+                <div class="col-md-3">
+                    <select name="status" class="form-select">
+
+                        <option value="">All Status</option>
+
+                        <option value="Pending"
+                                selected="@(ViewBag.Status == "Pending")">
+                            Pending
+                        </option>
+
+                        <option value="Approved"
+                                selected="@(ViewBag.Status == "Approved")">
+                            Approved
+                        </option>
+
+                        <option value="Rejected"
+                                selected="@(ViewBag.Status == "Rejected")">
+                            Rejected
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="col-md-3 d-flex gap-2">
+
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-search me-1"></i>
+                        Search
+                    </button>
+
+                    <a asp-controller="Admin"
+                       asp-action="Requests"
+                       class="btn btn-outline-secondary">
+                        Reset
+                    </a>
+
+                </div>
+
+            </form>
+
+            <!-- Requests List -->
+
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>NGO Name</th>
+                                <th>Food</th>
+                                <th>Contact Person</th>
+                                <th>Phone</th>
+                                <th>Quantity</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+
+                                    <td class="fw-semibold">
+                                        @item.NGOName
+                                    </td>
+
+                                    <td>
+                                        @(item.FoodDonation?.FoodName ?? "N/A")
+                                    </td>
+
+                                    <td>
+                                        @item.ContactPerson
+                                    </td>
+
+                                    <td>
+                                        @item.PhoneNumber
+                                    </td>
+
+                                    <td>
+                                        @item.RequestedQuantity
+                                    </td>
+
+                                    <td>
+                                        @item.RequestDate.ToString("dd MMM yyyy")
+                                    </td>
+
+                                    <td>
+                                        @if (item.Status == "Approved")
+                                        {
+                                            <span class="badge bg-success">
+                                                Approved
+                                            </span>
+                                        }
+                                        else if (item.Status == "Rejected")
+                                        {
+                                            <span class="badge bg-danger">
+                                                Rejected
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                @item.Status
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @if (item.Status == "Pending")
+                                        {
+                                            <div class="d-flex gap-2 flex-wrap">
+
+                                                <!-- Edit Button -->
+
+                                                <a asp-controller="Admin"
+                                                   asp-action="Edit"
+                                                   asp-route-id="@item.Id"
+                                                   class="btn btn-sm btn-primary">
+
+                                                    <i class="bi bi-pencil"></i>
+                                                    Edit
+
+                                                </a>
+
+                                                <!-- Approve Button -->
+
+                                                <form asp-controller="Admin"
+                                                      asp-action="Approve"
+                                                      asp-route-id="@item.Id"
+                                                      method="post">
+
+                                                    <button type="submit"
+                                                            class="btn btn-sm btn-success">
+
+                                                        <i class="bi bi-check-circle"></i>
+                                                        Approve
+
+                                                    </button>
+
+                                                </form>
+
+                                                <!-- Reject Button -->
+
+                                                <form asp-controller="Admin"
+                                                      asp-action="Reject"
+                                                      asp-route-id="@item.Id"
+                                                      method="post">
+
+                                                    <button type="submit"
+                                                            class="btn btn-sm btn-danger"
+                                                            onclick="return confirm('Are you sure you want to reject this request?')">
+
+                                                        <i class="bi bi-x-circle"></i>
+                                                        Reject
+
+                                                    </button>
+
+                                                </form>
+
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">
+                                                Completed
+                                            </span>
+                                        }
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+
+                    <i class="bi bi-inbox fs-1 text-muted"></i>
+
+                    <h5 class="mt-3">No Requests Found</h5>
+
+                    <p class="text-muted">
+                        No matching NGO food requests were found.
+                    </p>
+
+                </div>
+            }
+
+        </div>
+    </div>
+
+    <!-- Back to Dashboard -->
+
+    <div class="mt-4">
+
+        <a asp-controller="Admin"
+           asp-action="Index"
+           class="btn btn-outline-success">
+
+            <i class="bi bi-arrow-left me-2"></i>
+            Back to Dashboard
+
+        </a>
+
+    </div>
+
+</section>

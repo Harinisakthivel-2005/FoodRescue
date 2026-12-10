@@ -1,0 +1,160 @@
+﻿@model FoodRescue.Models.FoodRequest
+
+@{
+    ViewData["Title"] = "Request Food";
+    var donation = ViewBag.Donation as FoodRescue.Models.FoodDonation;
+}
+
+<section class="create-donation-page">
+    <div class="container">
+
+        <div class="form-heading">
+            <span class="page-tag">NGO COMMUNITY</span>
+            <h1>Request Food</h1>
+            <p>Fill in your details to request this food donation.</p>
+        </div>
+
+        @if (donation != null)
+        {
+            <div class="donation-form-card">
+
+                <div class="form-card-heading">
+                    <h4>Selected Food Donation</h4>
+                    <p>Review the food details before submitting.</p>
+                </div>
+
+                <div class="food-details mb-4">
+                    <div>
+                        <i class="bi bi-egg-fried"></i>
+                        <span>Food Name</span>
+                        <strong>@donation.FoodName</strong>
+                    </div>
+
+                    <div>
+                        <i class="bi bi-shop"></i>
+                        <span>Restaurant</span>
+                        <strong>@donation.RestaurantName</strong>
+                    </div>
+
+                    <div>
+                        <i class="bi bi-box-seam"></i>
+                        <span>Available Quantity</span>
+                        <strong>@donation.Quantity</strong>
+                    </div>
+
+                    <div>
+                        <i class="bi bi-geo-alt"></i>
+                        <span>Location</span>
+                        <strong>@donation.Location</strong>
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="form-card-heading">
+                    <h4>NGO Details</h4>
+                    <p>Provide your organization and contact information.</p>
+                </div>
+
+                <form asp-controller="FoodRequest"
+                      asp-action="Create"
+                      method="post">
+
+                    <input type="hidden"
+                           asp-for="FoodDonationId"
+                           value="@donation.Id" />
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="NGOName" class="form-label">
+                            NGO Name
+                        </label>
+                        <input asp-for="NGOName"
+                               class="form-control"
+                               placeholder="Enter your NGO name" />
+                        <span asp-validation-for="NGOName"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ContactPerson" class="form-label">
+                            Contact Person
+                        </label>
+                        <input asp-for="ContactPerson"
+                               class="form-control"
+                               placeholder="Enter contact person name" />
+                        <span asp-validation-for="ContactPerson"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="PhoneNumber" class="form-label">
+                            Phone Number
+                        </label>
+                        <input asp-for="PhoneNumber"
+                               class="form-control"
+                               placeholder="Enter phone number" />
+                        <span asp-validation-for="PhoneNumber"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="RequestedQuantity"
+                               class="form-label">
+                            Requested Quantity
+                        </label>
+                        <input asp-for="RequestedQuantity"
+                               type="number"
+                               min="1"
+                               max="@donation.Quantity"
+                               class="form-control"
+                               placeholder="Enter required quantity" />
+                        <span asp-validation-for="RequestedQuantity"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Message" class="form-label">
+                            Additional Message
+                        </label>
+                        <textarea asp-for="Message"
+                                  class="form-control"
+                                  rows="4"
+                                  placeholder="Tell us why you need this food (optional)"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <a asp-controller="FoodRequest"
+                           asp-action="Index"
+                           class="btn btn-cancel">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="btn btn-donate">
+                            <i class="bi bi-send me-2"></i>
+                            Submit Request
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+                <h3>Donation Not Found</h3>
+                <p>Please select an available donation.</p>
+                <a asp-action="Index" class="btn btn-donate">
+                    Browse Food
+                </a>
+            </div>
+        }
+
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

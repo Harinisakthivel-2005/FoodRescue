@@ -1,0 +1,154 @@
+﻿
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<section class="container py-5">
+
+    <div class="mb-4">
+        <span class="badge bg-success mb-2">ADMIN PANEL</span>
+        <h1 class="fw-bold">Admin Dashboard</h1>
+        <p class="text-muted">
+            Monitor food donations and manage NGO requests.
+        </p>
+    </div>
+
+    <!-- Dashboard Summary Cards -->
+
+    <div class="row g-4">
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card shadow-sm border-0 p-4 h-100">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <p class="text-muted mb-2">Total Donations</p>
+                        <h2 class="fw-bold text-success">
+                            @ViewBag.TotalDonations
+                        </h2>
+                    </div>
+                    <i class="bi bi-basket2 fs-1 text-success"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card shadow-sm border-0 p-4 h-100">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <p class="text-muted mb-2">Available Food</p>
+                        <h2 class="fw-bold text-success">
+                            @ViewBag.AvailableDonations
+                        </h2>
+                    </div>
+                    <i class="bi bi-check-circle fs-1 text-success"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card shadow-sm border-0 p-4 h-100">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <p class="text-muted mb-2">Total Requests</p>
+                        <h2 class="fw-bold text-primary">
+                            @ViewBag.TotalRequests
+                        </h2>
+                    </div>
+                    <i class="bi bi-clipboard-data fs-1 text-primary"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card shadow-sm border-0 p-4 h-100">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <p class="text-muted mb-2">Pending Requests</p>
+                        <h2 class="fw-bold text-warning">
+                            @ViewBag.PendingRequests
+                        </h2>
+                    </div>
+                    <i class="bi bi-clock-history fs-1 text-warning"></i>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Admin Actions -->
+
+    <div class="mt-5">
+        <h3 class="fw-bold mb-3">Manage FoodRescue</h3>
+
+        <div class="row g-4">
+
+            <!-- Manage Donations -->
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm p-4 h-100">
+
+                    <i class="bi bi-basket fs-2 text-success mb-3"></i>
+
+                    <h5 class="fw-bold">Manage Donations</h5>
+
+                    <p class="text-muted">
+                        View all food donations submitted by restaurants.
+                    </p>
+
+                    <a asp-controller="FoodDonation"
+                       asp-action="Index"
+                       class="btn btn-success mt-auto">
+                        View Donations
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- Manage NGO Requests -->
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm p-4 h-100">
+
+                    <i class="bi bi-people fs-2 text-success mb-3"></i>
+
+                    <h5 class="fw-bold">Manage NGO Requests</h5>
+
+                    <p class="text-muted">
+                        View, edit, approve or reject food requests submitted by NGOs.
+                    </p>
+
+                    <a asp-controller="Admin"
+                       asp-action="Requests"
+                       class="btn btn-success mt-auto">
+                        Manage Requests
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- Donation Statistics -->
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm p-4 h-100">
+
+                    <i class="bi bi-bar-chart-line fs-2 text-primary mb-3"></i>
+
+                    <h5 class="fw-bold">Donation Statistics</h5>
+
+                    <p class="text-muted">
+                        View donation statistics, food availability and donor contact information.
+                    </p>
+
+                    <a asp-controller="FoodDonation"
+                       asp-action="AdminDonations"
+                       class="btn btn-primary mt-auto">
+                        View Statistics
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
